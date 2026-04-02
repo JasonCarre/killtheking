@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>운석 피하기</title>
+  <link rel="stylesheet" href="meteor.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-aurora"></div>
+  <div class="bg-scanlines"></div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD -->
+  <div class="hud" id="hud">
+    <div class="hud-item">
+      <span class="hud-label">SCORE</span>
+      <span class="hud-value" id="scoreEl">0</span>
+      <span class="combo-badge hidden" id="comboBadge">x1</span>
+    </div>
+    <div class="hud-item hud-center">
+      <span class="hud-label">LEVEL</span>
+      <div class="level-bar-wrap">
+        <div class="level-bar" id="levelBar"></div>
+      </div>
+      <span class="hud-value" id="levelEl">1</span>
+    </div>
+    <div class="hud-item hud-right">
+      <span class="hud-label">LIVES</span>
+      <span class="hud-value lives" id="livesEl">♥ ♥ ♥</span>
+    </div>
+  </div>
+
+  <!-- 아이템 범례 -->
+  <div class="item-legend" id="itemLegend">
+    <span class="legend-entry"><span class="dot dot-shield"></span>실드</span>
+    <span class="legend-entry"><span class="dot dot-laser"></span>레이저</span>
+    <span class="legend-entry"><span class="dot dot-bomb"></span>폭탄</span>
+    <span class="legend-entry"><span class="dot dot-slow"></span>슬로우</span>
+  </div>
+
+  <!-- 보스 HP 바 -->
+  <div class="boss-bar-wrap hidden" id="bossBarWrap">
+    <span class="boss-label">⚠ BOSS ⚠</span>
+    <div class="boss-bar-bg"><div class="boss-bar" id="bossBar"></div></div>
+  </div>
+
+  <!-- 스킬 쿨다운 표시 -->
+  <div class="skill-hud" id="skillHud">
+    <div class="skill-slot" id="skillBomb">
+      <span class="skill-key">Z</span>
+      <span class="skill-name">폭탄</span>
+      <div class="skill-cd" id="bombCd"></div>
+    </div>
+    <div class="skill-slot" id="skillShield">
+      <span class="skill-key">X</span>
+      <span class="skill-name">실드</span>
+      <div class="skill-cd" id="shieldCd"></div>
+    </div>
+  </div>
+
+  <!-- 레벨업 배너 -->
+  <div class="levelup-banner hidden" id="levelupBanner">LEVEL UP!</div>
+
+  <!-- 시작 화면 -->
+  <div class="overlay" id="startScreen">
+    <div class="overlay-inner">
+      <div class="title-wrap">
+        <h1 class="game-title">METEOR<br/><span>DODGE</span></h1>
+        <div class="title-sub">운석을 피하고 쏘아 부숴라</div>
+      </div>
+      <div class="controls-grid">
+        <div class="ctrl-row"><kbd>◀</kbd><kbd>▶</kbd><span>이동</span></div>
+        <div class="ctrl-row"><kbd>SPACE</kbd><span>총알 발사</span></div>
+        <div class="ctrl-row"><kbd>Z</kbd><span>핵폭탄 (쿨 15초)</span></div>
+        <div class="ctrl-row"><kbd>X</kbd><span>실드 (쿨 20초)</span></div>
+      </div>
+      <button class="btn-action" id="btnStart">▶ 게임 시작</button>
+    </div>
+  </div>
+
+  <!-- 게임 오버 -->
+  <div class="overlay hidden" id="gameOverScreen">
+    <div class="overlay-inner">
+      <h2 class="over-title">GAME OVER</h2>
+      <div class="over-stats">
+        <div class="over-score-wrap">
+          <span class="over-label">FINAL SCORE</span>
+          <span class="over-score" id="finalScore">0</span>
+        </div>
+        <div class="over-score-wrap">
+          <span class="over-label">BEST</span>
+          <span class="over-score best" id="bestScore">0</span>
+        </div>
+        <div class="over-score-wrap">
+          <span class="over-label">MAX COMBO</span>
+          <span class="over-score combo" id="maxComboEl">0</span>
+        </div>
+      </div>
+      <button class="btn-action" id="btnRestart">↺ 다시 하기</button>
+    </div>
+  </div>
+
+  <script src="meteor.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+:root {
+  --bg:      #02000e;
+  --neon-b:  #00d4ff;
+  --neon-p:  #a020f0;
+  --neon-g:  #00ff88;
+  --neon-r:  #ff3355;
+  --gold:    #ffd060;
+  --text:    #e8e8ff;
+  --muted:   #5566aa;
+  --surface: rgba(5,2,30,.85);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:'Noto Sans KR',sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text)}
+
+/* 배경 */
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bg-aurora{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 90% 50% at 15% 5%,rgba(80,0,200,.22) 0%,transparent 60%),
+             radial-gradient(ellipse 70% 45% at 85% 8%,rgba(0,160,255,.15) 0%,transparent 55%),
+             radial-gradient(ellipse 60% 35% at 50% 98%,rgba(160,32,240,.18) 0%,transparent 50%);
+  animation:aurora 14s ease-in-out infinite alternate;filter:blur(3px)}
+@keyframes aurora{0%{transform:scale(1) translateY(0)}50%{transform:scale(1.05) translateY(-10px)}100%{transform:scale(.97) translateY(6px)}}
+.bg-scanlines{position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.10) 3px,rgba(0,0,0,.10) 4px)}
+
+/* 게임 캔버스 */
+#gameCanvas{position:relative;z-index:10;display:block;border:1px solid rgba(0,212,255,.3);border-radius:12px;
+  box-shadow:0 0 0 1px rgba(160,32,240,.2),0 0 30px rgba(0,212,255,.2),0 0 80px rgba(160,32,240,.12),inset 0 0 60px rgba(0,0,0,.8)}
+
+/* HUD */
+.hud{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;padding:14px 24px 0;pointer-events:none}
+.hud-item{display:flex;flex-direction:column;gap:3px;min-width:80px;position:relative}
+.hud-center{align-items:center}.hud-right{align-items:flex-end}
+.hud-label{font-family:'Orbitron',monospace;font-size:.52rem;letter-spacing:.22em;color:var(--neon-b);text-shadow:0 0 8px var(--neon-b)}
+.hud-value{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:700;color:var(--text);text-shadow:0 0 12px rgba(0,212,255,.6)}
+.lives{font-size:.95rem;color:var(--neon-r);text-shadow:0 0 10px var(--neon-r);letter-spacing:.1em}
+.level-bar-wrap{width:90px;height:4px;background:rgba(0,212,255,.15);border-radius:2px;overflow:hidden}
+.level-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--neon-b),var(--neon-p));box-shadow:0 0 8px var(--neon-b);border-radius:2px;transition:width .4s ease}
+
+/* 콤보 배지 */
+.combo-badge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#000;font-family:'Orbitron',monospace;font-size:.6rem;font-weight:900;
+  padding:2px 5px;border-radius:4px;box-shadow:0 0 10px var(--gold);animation:comboPop .15s ease both}
+.combo-badge.hidden{display:none}
+@keyframes comboPop{0%{transform:scale(1.6)}100%{transform:scale(1)}}
+
+/* 아이템 범례 */
+.item-legend{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;
+  display:flex;gap:14px;pointer-events:none;font-size:.65rem;color:var(--muted);font-family:'Orbitron',monospace;letter-spacing:.05em}
+.legend-entry{display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot-shield{background:#00d4ff;box-shadow:0 0 6px #00d4ff}
+.dot-laser{background:#ff3355;box-shadow:0 0 6px #ff3355}
+.dot-bomb{background:#ffd060;box-shadow:0 0 6px #ffd060}
+.dot-slow{background:#00ff88;box-shadow:0 0 6px #00ff88}
+
+/* 보스 HP */
+.boss-bar-wrap{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:20;
+  display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none}
+.boss-bar-wrap.hidden{display:none}
+.boss-label{font-family:'Orbitron',monospace;font-size:.62rem;color:var(--neon-r);
+  text-shadow:0 0 10px var(--neon-r);letter-spacing:.15em;animation:blink .6s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.boss-bar-bg{width:220px;height:8px;background:rgba(255,51,85,.15);border-radius:4px;overflow:hidden;border:1px solid rgba(255,51,85,.4)}
+.boss-bar{height:100%;width:100%;background:linear-gradient(90deg,#ff3355,#ff9900);
+  box-shadow:0 0 10px #ff3355;border-radius:4px;transition:width .2s ease}
+
+/* 스킬 HUD */
+.skill-hud{position:fixed;bottom:38px;right:18px;z-index:20;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.skill-slot{display:flex;align-items:center;gap:6px;font-family:'Orbitron',monospace;font-size:.58rem}
+.skill-key{width:22px;height:22px;border:1px solid var(--neon-b);border-radius:4px;display:flex;align-items:center;justify-content:center;
+  color:var(--neon-b);font-size:.6rem;box-shadow:0 0 6px rgba(0,212,255,.4)}
+.skill-name{color:var(--muted);min-width:30px}
+.skill-cd{width:60px;height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.skill-cd::after{content:'';display:block;height:100%;width:var(--pct,100%);background:var(--neon-b);
+  box-shadow:0 0 6px var(--neon-b);border-radius:2px;transition:width .1s linear}
+
+/* 레벨업 배너 */
+.levelup-banner{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:50;
+  font-family:'Orbitron',monospace;font-size:clamp(2rem,8vw,3.5rem);font-weight:900;
+  color:var(--gold);text-shadow:0 0 30px var(--gold),0 0 60px rgba(255,208,96,.5);
+  pointer-events:none;animation:bannerAnim .9s ease both}
+.levelup-banner.hidden{display:none}
+@keyframes bannerAnim{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}40%{transform:translate(-50%,-50%) scale(1.15);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.3);opacity:0}}
+
+/* 오버레이 */
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  background:rgba(2,0,14,.85);backdrop-filter:blur(8px)}
+.overlay.hidden{display:none}
+.overlay-inner{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+
+/* 타이틀 */
+.title-wrap{line-height:1}
+.game-title{font-family:'Orbitron',monospace;font-size:clamp(2.6rem,9vw,5rem);font-weight:900;
+  color:transparent;background:linear-gradient(135deg,var(--neon-b) 0%,var(--neon-p) 55%,var(--neon-r) 100%);
+  -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 20px rgba(0,212,255,.6));
+  animation:titleGlow 2.5s ease-in-out infinite alternate;line-height:.95}
+.game-title span{font-size:clamp(3.2rem,11vw,6rem);letter-spacing:-.02em}
+@keyframes titleGlow{from{filter:drop-shadow(0 0 14px rgba(0,212,255,.5))}to{filter:drop-shadow(0 0 40px rgba(160,32,240,.9))}}
+.title-sub{margin-top:8px;font-size:.82rem;color:var(--muted);letter-spacing:.12em}
+
+/* 조작 그리드 */
+.controls-grid{display:flex;flex-direction:column;gap:8px;font-size:.78rem;color:var(--muted)}
+.ctrl-row{display:flex;align-items:center;gap:8px;justify-content:center}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;padding:0 6px;
+  border:1px solid rgba(0,212,255,.4);border-radius:5px;font-family:'Orbitron',monospace;font-size:.65rem;
+  color:var(--neon-b);background:rgba(0,212,255,.07);box-shadow:0 0 8px rgba(0,212,255,.2)}
+
+/* 게임오버 */
+.over-title{font-family:'Orbitron',monospace;font-size:clamp(2.2rem,8vw,4rem);font-weight:900;
+  color:var(--neon-r);text-shadow:0 0 30px var(--neon-r);animation:shake .4s ease both}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.over-stats{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+.over-score-wrap{display:flex;flex-direction:column;gap:4px;align-items:center}
+.over-label{font-family:'Orbitron',monospace;font-size:.55rem;letter-spacing:.2em;color:var(--muted)}
+.over-score{font-family:'Orbitron',monospace;font-size:clamp(1.6rem,6vw,2.8rem);font-weight:900;color:var(--text);
+  text-shadow:0 0 16px rgba(0,212,255,.5);animation:popIn .5s cubic-bezier(.36,1.56,.64,1) both}
+.over-score.best{color:var(--gold);text-shadow:0 0 16px rgba(255,208,96,.5)}
+.over-score.combo{color:var(--neon-g);text-shadow:0 0 16px rgba(0,255,136,.5)}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+
+.btn-action{padding:13px 44px;background:transparent;color:var(--neon-b);font-family:'Orbitron',monospace;
+  font-size:.95rem;font-weight:700;letter-spacing:.12em;border:2px solid var(--neon-b);border-radius:6px;cursor:pointer;
+  position:relative;overflow:hidden;box-shadow:0 0 16px rgba(0,212,255,.35),inset 0 0 16px rgba(0,212,255,.06);
+  text-shadow:0 0 8px var(--neon-b);transition:color .18s,box-shadow .18s}
+.btn-action::before{content:'';position:absolute;inset:0;background:var(--neon-b);opacity:0;transition:opacity .18s}
+.btn-action:hover{color:#000;text-shadow:none;box-shadow:0 0 36px rgba(0,212,255,.9)}
+.btn-action:hover::before{opacity:1}
+.btn-action:active{transform:scale(.96)}
